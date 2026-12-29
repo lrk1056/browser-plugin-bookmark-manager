@@ -17,6 +17,8 @@ test('normalizeAudioFile 兼容旧 .wav 设置并保留 .mp3', () => {
   assert.equal(audio.normalizeAudioFile('10.WAV'), '10.mp3');
   assert.equal(audio.normalizeAudioFile('3.mp3'), '3.mp3');
   assert.equal(audio.normalizeAudioFile(''), '1.mp3');
+  assert.equal(audio.normalizeAudioFile('7'), '7.mp3');
+  assert.equal(audio.normalizeAudioFile(undefined), '1.mp3');
 });
 
 test('getAudioSrc 生成扩展内绝对路径', () => {

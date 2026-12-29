@@ -65,6 +65,7 @@ const AUDIO_DURATIONS: Record<string, number> = {
 
 // 获取音频时长
 export function getAudioDuration(filename: string): string {
+  if (!filename?.trim()) return '--:--';
   const duration = AUDIO_DURATIONS[normalizeAudioFile(filename)];
   if (!duration) return '--:--';
   const minutes = Math.floor(duration / 60);

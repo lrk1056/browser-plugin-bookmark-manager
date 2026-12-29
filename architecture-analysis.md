@@ -105,7 +105,7 @@ background/index.ts            独立 SW 上下文（网络代理 + 缓存 + 图
 | 模块 | 职责 |
 |---|---|
 | `bookmarkHelpers.ts` | 树遍历、路径计算、空文件夹检测、**URL 三档归一化**（exact 原串 / removeParams 去查询哈希 / normalize 强制 https + 去 www + 去尾斜杠）、重复分组 `Map<normalizedUrl, nodes[]>`、域名分组、画像统计 |
-| `linkValidator.ts`（885 行，实际使用） | 协议预分类、状态码分类（4xx 白名单 401/403/405/… 视为有效）、**4 级 CORS 降级**、HEAD 优先 + GET 二次验证、localStorage 结果缓存（3 小时）、展示文案与格式化 |
+| `linkValidator.ts`（885 行，实际使用） | 协议预分类、状态码分类（4xx 白名单 401/403/405/… 视为有效）、**4 级 CORS 降级**、HEAD 优先 + GET 二次验证、结果缓存由 `validationCache.ts` 承担（分级 TTL）、展示文案与格式化 |
 | `domainParser.ts` | 主域名提取与显示名映射；与 `bookmarkHelpers.categorizeByDomain` 重复实现，**无消费者** |
 | `index.ts` | barrel，仅导出 2 个模块且漏掉 `linkValidator`；**全项目无引用** |
 
@@ -158,7 +158,7 @@ LinkValidatorPage（UI：范围选择、参数、进度、虚拟列表、批量�
           ④ → Image 探测（GET，推测 200）
           + HEAD 4xx/5xx/超时触发 GET 二次验证
           + classifyStatusCode 得到 ok/redirect/client_error/...
-      → 仅成功结果写 localStorage 缓存（3h）→ updateResult / updateProgress
+      → 结果经 `validationCache.ts` 按分级 TTL 缓存（localStorage）→ updateResult / updateProgress
   → 完成后播放音效；批量删除/访问走 chrome.bookmarks.remove / chrome.tabs.create
 ```
 
@@ -232,9 +232,8 @@ types ← utils ← hooks ← pages/Manager ← components（仅类型与 props 
 
 **需要注意的实现现状**：
 
-1. **阻断项**：`pages/Sync.tsx:47` 引用 `../components/sync` 的 `SyncDownloadPreviewV2`，该目录/符号在项目中不存在；实际存在且 props 完全吻合的是 `components/SyncDownloadPreview.tsx`（当前无引用）。该导入会导致模块解析失败。
-2. **死代码 / 遗留**：`domainParser.ts`、`BookmarkTree.tsx`、`SyncDownloadPreview.tsx`、`useStorage*`、三个 barrel、旧 `LinkStatus` 系列类型均无消费者；README 提及的 `useLinkChecker.ts` 已不存在。
-3. **未接线能力**：WebDAV 的 `autoSync / syncInterval / globalAutoSync` 仅为配置字段，无定时器与 alarms 调度；扫描「断点续传」实为同一次页面会话内的暂停/恢复，进度不持久化；`DomainOrganizer` 的访问频次/时间是 URL 哈希模拟数据，且归类目标文件夹硬编码为书签栏 `'1'`。
-4. **口径不一致**：重复检测用 3 档 URL 归一化，而导入/合并/下载合并的落盘去重使用原始 URL 精确相等；域名主域提取存在两套实现；`useBookmarks` 的 `stats/rawStats`、`bookmarks/rawBookmarks` 实际恒等，公开统计在 `Manager` 另算。
-5. **安全级别分层**：隐私密码为 32 位弱哈希（源码注明非加密安全），WebDAV 同步则是 AES-256-GCM + PBKDF2；本地导入导出为明文。
-6. **文档与实现偏差**：链接验证缓存实际在 `localStorage`（键前缀 `link_validator_cache_v1_`）而非 `chrome.storage.local`；CORS 第 4 级降级实际是 `Image` 探测，文件头注释所述 `webRequest` 并未使用。
+1. **死代码 / 遗留**：`domainParser.ts`、`BookmarkTree.tsx`、`useStorage*`、三个 barrel、旧 `LinkStatus` 系列类型均无消费者。
+2. **未接线能力**：WebDAV 的 `autoSync / syncInterval / globalAutoSync` 仅为配置字段，无定时器与 alarms 调度；扫描「断点续传」实为同一次页面会话内的暂停/恢复，进度不持久化；`DomainOrganizer` 的访问频次/时间是 URL 哈希模拟数据，且归类目标文件夹硬编码为书签栏 `'1'`。
+3. **口径不一致**：重复检测用 3 档 URL 归一化，而导入/合并/下载合并的落盘去重使用原始 URL 精确相等；域名主域提取存在两套实现；`useBookmarks` 的 `stats/rawStats`、`bookmarks/rawBookmarks` 实际恒等，公开统计在 `Manager` 另算。
+4. **安全级别分层**：隐私密码为 32 位弱哈希（源码注明非加密安全），WebDAV 同步则是 AES-256-GCM + PBKDF2；本地导入导出为明文。
+5. **文档与实现偏差**：链接验证缓存实际在 `localStorage`（键 `link_validation_cache_v2`，分级 TTL）而非 `chrome.storage.local`；CORS 第 4 级降级实际是 `Image` 探测，文件头注释所述 `webRequest` 并未使用。

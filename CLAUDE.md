@@ -42,7 +42,7 @@ Manager.tsx
 
 - 支持批量扫描、断点续传、本地缓存
 - 通过 background script 的 `VALIDATE_LINK` 消息绕过 CORS
-- 缓存键：`link_validator_cache`，存储在 `chrome.storage.local`
+- 缓存键：`link_validation_cache_v2`（分级 TTL），存储在 `localStorage`，由 `src/utils/validationCache.ts` 管理
 - 支持文件夹选择验证、音效提醒
 
 ### WebDAV 同步关键实现

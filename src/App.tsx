@@ -26,6 +26,7 @@ function updateTabFavicon(logo: string): void {
     link.rel = 'icon';
     document.head.appendChild(link);
   }
+  link.type = iconPath.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
   link.href = iconPath;
 }
 

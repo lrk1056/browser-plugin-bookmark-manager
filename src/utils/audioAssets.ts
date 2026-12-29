@@ -2,7 +2,8 @@
 export function normalizeAudioFile(filename: string): string {
   const trimmed = (filename || '').trim();
   if (!trimmed) return '1.mp3';
-  return trimmed.replace(/\.wav$/i, '.mp3');
+  const withoutWav = trimmed.replace(/\.wav$/i, '');
+  return withoutWav.includes('.') ? withoutWav : `${withoutWav}.mp3`;
 }
 
 export function getAudioSrc(filename: string): string {
