@@ -8,7 +8,7 @@
 
 ## 开发环境
 
-需要 Node.js 18+（推荐 20 LTS）与 npm。
+需要 Node.js 18+（推荐 22 LTS）与 npm。
 
 ```bash
 npm ci          # 安装依赖（使用 lockfile 保证版本一致）
