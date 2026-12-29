@@ -100,43 +100,39 @@ src/
 - WebDAV 服务器密码以明文保存在扩展本地存储中；如启用同步，建议使用专用应用密码，并为同步文件启用 AES-256-GCM 加密。
 - 扩展申请 `bookmarks`、`tabs`、`storage` 和 `http://*/*`、`https://*/*` 权限：前三者用于书签读写与配置保存；主机权限仅用于检测 http(s) 书签链接有效性，以及访问用户自行配置的 WebDAV 服务器。扩展页面 CSP 为 `script-src 'self'; object-src 'self'`，且未声明 `web_accessible_resources`。
 
+## 功能演示视频
+
+<video src="docs/video.mp4" controls poster="docs/screenshots/1.jpeg" width="100%"></video>
+
+> 若平台未内嵌播放，可直接打开 [docs/video.mp4](docs/video.mp4)（MP4 / H.264，1 分 36 秒）。
+
 ## 功能截图
 
 以下截图均在 Chrome 中加载 `dist/` 后，逐项点击并使用本机真实书签库触发验证所得（不含账号密码等敏感凭据）。
 
-### 概览与整理
-
-| 概览统计与归类结构 | 书签列表与搜索（`github`） |
+| 概览统计与归类结构 | 书签列表与搜索 |
 | --- | --- |
-| ![概览统计](docs/screenshots/01-overview.png) | ![书签列表与搜索](docs/screenshots/03-bookmark-search.png) |
+| ![概览统计](docs/screenshots/1.jpeg) | ![书签列表与搜索](docs/screenshots/2.jpeg) |
 
-| 重复书签检测（标准化模式） | 空文件夹检测 |
+| 重复书签（精确 / 去除参数 / 标准化） | 空文件夹检测 |
 | --- | --- |
-| ![重复书签](docs/screenshots/04-duplicates.png) | ![空文件夹](docs/screenshots/05-empty-folders.png) |
+| ![重复书签](docs/screenshots/3.jpeg) | ![空文件夹](docs/screenshots/4.jpeg) |
 
-| 书签列表完整视图 | 导入导出 |
+| 导入合并解析核对（可新增 / 本地已有 / 文件内重复） | 导出备份（JSON / Netscape HTML / 可读 HTML） |
 | --- | --- |
-| ![书签列表](docs/screenshots/02-bookmark-list.png) | ![导入导出](docs/screenshots/07-import-export.png) |
+| ![导入合并](docs/screenshots/6.jpeg) | ![导出书签](docs/screenshots/8.jpeg) |
 
-### 失效链接检测与缓存
-
-| 扫描参数配置 | 真实扫描结果（15 条链接 / 100%，HTTP 200 与响应耗时） |
+| 验证缓存明细（分级 TTL 与过期清理） | WebDAV 同步 |
 | --- | --- |
-| ![扫描参数配置](docs/screenshots/06-link-validator-config.png) | ![链接验证结果](docs/screenshots/06-link-validator.png) |
+| ![验证缓存明细](docs/screenshots/7.jpeg) | ![WebDAV 同步](docs/screenshots/9.jpeg) |
 
-| 验证缓存明细（分级 TTL） | 画像分析 |
+| 画像分析（域名分布与月度增长） | 隐私书签 |
 | --- | --- |
-| ![缓存明细](docs/screenshots/06b-cache-inspector.png) | ![画像分析](docs/screenshots/09-profile-analysis.png) |
-
-### 同步与个性化
-
-| WebDAV 同步 | 隐私书签 |
-| --- | --- |
-| ![WebDAV 同步](docs/screenshots/08-webdav-sync.png) | ![隐私书签](docs/screenshots/10-privacy.png) |
+| ![画像分析](docs/screenshots/10.jpeg) | ![隐私书签](docs/screenshots/11.jpeg) |
 
 | 偏好设置（语言 / 主题 / Logo / 提示音） |
 | --- |
-| ![偏好设置](docs/screenshots/11-preferences.png) |
+| ![偏好设置](docs/screenshots/12.jpeg) |
 
 ## 相关文档
 
