@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { extensionStorage, type StorageChangeMap } from '../utils/extensionApi';
+import { normalizeAudioFile } from '../utils/audioAssets';
 import { setGlobalLanguage, getTranslator } from '../i18n';
 import type { PreferencesSettings, Language, Theme } from '../types';
 
@@ -10,7 +11,7 @@ export const DEFAULT_PREFERENCES: PreferencesSettings = {
   logo: 'logo1',
   theme: 'auto',
   audioEnabled: true,
-  audioFile: '1.wav'
+  audioFile: '1.mp3'
 };
 
 export interface UsePreferencesReturn {
@@ -31,11 +32,6 @@ export const LOGO_OPTIONS = [
       src: `/logos/${num}.png`
     };
   }),
-  {
-    value: 'icon.svg',
-    label: 'SVG',
-    src: '/icons/icon.svg'
-  }
 ] as const;
 
 // 语言选项列表已统一收敛到 src/i18n/index.ts 的 LANGUAGES，此处不再重复维护
@@ -53,23 +49,23 @@ export function getAudioOptions() {
   return Array.from({ length: 15 }, (_, i) => {
     const num = i + 1;
     return {
-      value: `${num}.wav`,
+      value: `${num}.mp3`,
       label: getTranslator()('settings.soundOption', { n: num }),
-      src: `/audios/${num}.wav`
+      src: `/audios/${num}.mp3`
     };
   }) as Array<{ value: string; label: string; src: string }>;
 }
 
 // 音频文件时长映射（单位：秒）
 const AUDIO_DURATIONS: Record<string, number> = {
-  '1.wav': 1, '2.wav': 1, '3.wav': 2, '4.wav': 3, '5.wav': 1,
-  '6.wav': 3, '7.wav': 3, '8.wav': 5, '9.wav': 1, '10.wav': 5,
-  '11.wav': 1, '12.wav': 2, '13.wav': 3, '14.wav': 1, '15.wav': 1
+  '1.mp3': 1, '2.mp3': 1, '3.mp3': 2, '4.mp3': 3, '5.mp3': 1,
+  '6.mp3': 3, '7.mp3': 3, '8.mp3': 5, '9.mp3': 1, '10.mp3': 5,
+  '11.mp3': 1, '12.mp3': 2, '13.mp3': 3, '14.mp3': 1, '15.mp3': 1
 };
 
 // 获取音频时长
 export function getAudioDuration(filename: string): string {
-  const duration = AUDIO_DURATIONS[filename];
+  const duration = AUDIO_DURATIONS[normalizeAudioFile(filename)];
   if (!duration) return '--:--';
   const minutes = Math.floor(duration / 60);
   const seconds = duration % 60;
@@ -116,7 +112,11 @@ export function usePreferences(): UsePreferencesReturn {
         const result = await extensionStorage.get(PREFERENCES_KEY);
         const stored = result[PREFERENCES_KEY] as PreferencesSettings | undefined;
         if (stored) {
-          const loaded = { ...DEFAULT_PREFERENCES, ...stored };
+          const loaded = {
+            ...DEFAULT_PREFERENCES,
+            ...stored,
+            audioFile: normalizeAudioFile(stored.audioFile ?? DEFAULT_PREFERENCES.audioFile)
+          };
           setSettings(loaded);
           // 应用主题与全局语言
           applyTheme(loaded.theme);
@@ -134,7 +134,11 @@ export function usePreferences(): UsePreferencesReturn {
     // 监听 storage 变化，当其他标签页或组件修改设置时同步更新
     const handleStorageChange = (changes: StorageChangeMap) => {
       if (changes[PREFERENCES_KEY]) {
-        const newSettings = { ...DEFAULT_PREFERENCES, ...changes[PREFERENCES_KEY].newValue };
+        const newSettings = {
+          ...DEFAULT_PREFERENCES,
+          ...changes[PREFERENCES_KEY].newValue,
+          audioFile: normalizeAudioFile(changes[PREFERENCES_KEY].newValue?.audioFile ?? DEFAULT_PREFERENCES.audioFile)
+        };
         setSettings(newSettings);
         // 应用主题与全局语言（其他标签页/组件修改设置时同样全局生效）
         applyTheme(newSettings.theme);
@@ -156,7 +160,11 @@ export function usePreferences(): UsePreferencesReturn {
   // 更新设置
   const updateSettings = useCallback(async (newSettings: Partial<PreferencesSettings>) => {
     try {
-      const updated = { ...settings, ...newSettings };
+      const updated = {
+        ...settings,
+        ...newSettings,
+        audioFile: normalizeAudioFile(newSettings.audioFile ?? settings.audioFile)
+      };
       await extensionStorage.set({ [PREFERENCES_KEY]: updated });
       setSettings(updated);
 

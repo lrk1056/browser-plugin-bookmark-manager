@@ -9,9 +9,6 @@ import './styles/index.css';
 
 // 根据 logo 值获取图标路径
 function getLogoSrc(logo: string): string {
-  if (logo === 'icon.svg') {
-    return '/icons/icon.svg';
-  }
   if (logo.startsWith('logo')) {
     const num = logo.replace('logo', '');
     return `/logos/${num}.png`;

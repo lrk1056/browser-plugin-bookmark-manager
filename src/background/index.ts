@@ -244,9 +244,7 @@ async function updateExtensionIcon(logo: string): Promise<void> {
   try {
     // 确定图标路径
     let iconPath: string;
-    if (logo === 'icon.svg') {
-      iconPath = 'icons/icon48.png';
-    } else if (logo.startsWith('logo')) {
+    if (logo.startsWith('logo')) {
       const num = logo.replace('logo', '');
       iconPath = `logos/${num}.png`;
     } else {

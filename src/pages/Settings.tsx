@@ -11,6 +11,7 @@ import {
 import { LANGUAGES } from '../i18n';
 import { useI18n } from '../hooks/useI18n';
 import type { PreferencesSettings, Language, Theme } from '../types';
+import { getAudioSrc } from '../utils/audioAssets';
 
 interface SettingsPageProps {
   language?: Language;
@@ -81,7 +82,7 @@ export function SettingsPage(_props: SettingsPageProps) {
     }
 
     // 创建新音频并播放
-    const audio = new Audio(`/audios/${audioFile}`);
+    const audio = new Audio(getAudioSrc(audioFile));
     audio.volume = 0.5;
     audioRef.current = audio;
 

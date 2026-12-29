@@ -74,7 +74,7 @@ async function generateIcons() {
     }
 
     const audioFiles = await import('fs').then(fs =>
-      fs.readdirSync(audiosSourceDir).filter(f => f.endsWith('.wav') || f.endsWith('.mp3'))
+      fs.readdirSync(audiosSourceDir).filter(f => f.endsWith('.mp3') || f.endsWith('.ogg'))
     );
 
     for (const file of audioFiles) {

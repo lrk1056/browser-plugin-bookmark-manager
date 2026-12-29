@@ -10,7 +10,7 @@
 
 - `public/icons/*`：扩展图标（含 `icon.png` 及由 `scripts/copy-icons.js` 从 `public/logos/1.png` 生成的 `icon16.png`、`icon48.png`、`icon128.png`）
 - `public/logos/*.png`：18 张可更换扩展图标
-- `public/audios/*.wav`：15 个链接验证提示音效
+- `public/audios/*.mp3`：15 个链接验证提示音效（已由原始 WAV 压缩为单声道 48 kbps MP3，原始 WAV 保留于 Git 历史）
 
 ## 第三方依赖许可
 
@@ -18,7 +18,7 @@
 
 | 依赖 | 许可 |
 | --- | --- |
-| react、react-dom、react-router-dom、recharts、blueimp-md5 | MIT |
+| react、react-dom、recharts、blueimp-md5 | MIT |
 | lucide-react | ISC |
 
 开发/构建依赖（不随运行时分发）：`@types/*`、`@typescript-eslint/eslint-plugin`、`@vitejs/plugin-react`、`autoprefixer`、`eslint`、`eslint-plugin-react-hooks`、`eslint-plugin-react-refresh`、`postcss`、`tailwindcss`、`vite`（MIT）；`@typescript-eslint/parser`（BSD-2-Clause）；`sharp`、`typescript`（Apache-2.0）。完整依赖树见 `package-lock.json`。

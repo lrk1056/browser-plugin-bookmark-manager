@@ -56,10 +56,6 @@ export function Sidebar({ activeItem, onItemClick, stats, collapsed = false, log
       const num = logo.replace('logo', '');
       return `/logos/${num}.png`;
     }
-    // 处理 SVG 图标
-    if (logo === 'icon.svg') {
-      return '/icons/icon.svg';
-    }
     // 兼容旧版 icons 目录格式
     return `/icons/${logo}.png`;
   };

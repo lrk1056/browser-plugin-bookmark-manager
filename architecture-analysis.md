@@ -1,6 +1,6 @@
 # 书签识别管理扩展 — 功能与架构分析
 
-> **分析范围**：`src/` 下 43 个 `.ts/.tsx` 及 `src/i18n/locales/*.json`（运行时源码）。
+> **分析范围**：`src/` 下 50 个 `.ts/.tsx` 及 `src/i18n/locales/*.json`（运行时源码）。
 > 按要求**跳过**：各类配置/忽略文件、锁文件、构建配置、打包产物、`public/` 静态资源内容，以及 `scripts/` 下的独立测试脚本（非扩展运行时）。
 
 ---
@@ -12,7 +12,7 @@
 | 上下文 | 载体 | 承担职责 |
 |---|---|---|
 | 扩展页面（React SPA） | 单页入口 → `App.tsx` | 全部书签 CRUD、业务算法、状态管理、UI 渲染、序列化与加解密 |
-| Service Worker | `src/background/index.ts`（829 行） | 工具栏图标/管理页窗口管理、**跨域网络代理**、WebDAV 认证协商与缓存 |
+| Service Worker | `src/background/index.ts`（872 行） | 工具栏图标/管理页窗口管理、**跨域网络代理**、WebDAV 认证协商与缓存 |
 
 两者是**进程隔离**的：SW 完全不读写 `chrome.bookmarks`，也不参与书签数据的序列化；它只作为「能绕过扩展页 CORS 的网络出口」存在。跨上下文仅通过 2 类 `chrome.runtime` 消息与 `chrome.storage.local` 交互。
 
@@ -24,11 +24,11 @@ main.tsx
       └─ Manager.tsx           状态中心 + activeNav 伪路由（12 个功能视图）
           ├─ Layout / Sidebar  骨架与导航
           ├─ pages/*           4 个独立功能页（验证 / 设置 / 同步 / 由 Manager 自身承载的 9 个视图）
-          └─ components/*      19 个叶子组件（受控展示层）
+          └─ components/*      22 个叶子组件（受控展示层）
                   ↓ props 注入 / 回调上抛
-              hooks/*          状态 + 副作用（8 个）
+              hooks/*          状态 + 副作用（9 个）
                   ↓ 纯函数调用
-              utils/*          算法层（5 个）
+              utils/*          算法层（8 个）
                   ↓ 类型契约
               types/* · i18n/* 数据模型与多语言
 
@@ -41,7 +41,7 @@ background/index.ts            独立 SW 上下文（网络代理 + 缓存 + 图
 - **无路由库、无全局状态库**：`Manager.tsx` 的 `activeNav` 状态 + `switch` 完成 12 个视图切换；数据经 props 逐层下发，变更经回调上抛。
 - **单一数据源**：`chrome.bookmarks.getTree()` 产生 `rawBookmarks`，所有统计/列表/分析均由它派生；未订阅书签变更事件，任何写操作后必须手动调用 `refresh()` 重取。
 - **隐私隔离在容器层**：`filterPublicBookmarks(rawBookmarks)` 生成 `publicBookmarks`，除隐私视图与同步上传外，所有功能模块只能看到公开书签。
-- **组件层零耦合**：19 个组件之间无任何相互 import，全部由页面装配；仅 `BookmarkMerge.tsx` 例外地直接写 `chrome.bookmarks.create`。
+- **组件层零耦合**：22 个组件之间无任何相互 import，全部由页面装配；仅 `BookmarkMerge.tsx` 例外地直接写 `chrome.bookmarks.create`。
 
 ---
 
@@ -105,10 +105,9 @@ background/index.ts            独立 SW 上下文（网络代理 + 缓存 + 图
 | 模块 | 职责 |
 |---|---|
 | `bookmarkHelpers.ts` | 树遍历、路径计算、空文件夹检测、**URL 三档归一化**（exact 原串 / removeParams 去查询哈希 / normalize 强制 https + 去 www + 去尾斜杠）、重复分组 `Map<normalizedUrl, nodes[]>`、域名分组、画像统计 |
-| `linkValidator.ts`（972 行，实际使用） | 协议预分类、状态码分类（4xx 白名单 401/403/405/… 视为有效）、**4 级 CORS 降级**、HEAD 优先 + GET 二次验证、localStorage 结果缓存（3 小时）、展示文案与格式化 |
+| `linkValidator.ts`（885 行，实际使用） | 协议预分类、状态码分类（4xx 白名单 401/403/405/… 视为有效）、**4 级 CORS 降级**、HEAD 优先 + GET 二次验证、localStorage 结果缓存（3 小时）、展示文案与格式化 |
 | `domainParser.ts` | 主域名提取与显示名映射；与 `bookmarkHelpers.categorizeByDomain` 重复实现，**无消费者** |
-| `urlValidator.ts` | 简化 `no-cors` 探测，**无消费者**（遗留实现） |
-| `index.ts` | barrel，仅导出 3 个模块且漏掉 `linkValidator`；**全项目无引用** |
+| `index.ts` | barrel，仅导出 2 个模块且漏掉 `linkValidator`；**全项目无引用** |
 
 ### 2.6 Background（Service Worker）
 
@@ -177,7 +176,7 @@ LinkValidatorPage（UI：范围选择、参数、进度、虚拟列表、批量�
 - 主题：`applyTheme` 切换 DOM `dark` 类 + 系统主题监听；
 - 语言：`App.tsx` 重渲染 `I18nProvider`，`createTranslator` 重建 `t()`；
 - Logo：`App.tsx` 更新页面 favicon，background 更新工具栏图标；
-- 音效：由 `useLinkValidator` 在扫描完成时播放 `/audios/*.wav`。
+- 音效：由 `useLinkValidator` 在扫描完成时播放 `/audios/*.mp3`。
 
 ---
 
@@ -234,7 +233,7 @@ types ← utils ← hooks ← pages/Manager ← components（仅类型与 props 
 **需要注意的实现现状**：
 
 1. **阻断项**：`pages/Sync.tsx:47` 引用 `../components/sync` 的 `SyncDownloadPreviewV2`，该目录/符号在项目中不存在；实际存在且 props 完全吻合的是 `components/SyncDownloadPreview.tsx`（当前无引用）。该导入会导致模块解析失败。
-2. **死代码 / 遗留**：`urlValidator.ts`、`domainParser.ts`、`BookmarkTree.tsx`、`SyncDownloadPreview.tsx`、`useStorage*`、三个 barrel、旧 `LinkStatus` 系列类型均无消费者；README 提及的 `useLinkChecker.ts` 已不存在。
+2. **死代码 / 遗留**：`domainParser.ts`、`BookmarkTree.tsx`、`SyncDownloadPreview.tsx`、`useStorage*`、三个 barrel、旧 `LinkStatus` 系列类型均无消费者；README 提及的 `useLinkChecker.ts` 已不存在。
 3. **未接线能力**：WebDAV 的 `autoSync / syncInterval / globalAutoSync` 仅为配置字段，无定时器与 alarms 调度；扫描「断点续传」实为同一次页面会话内的暂停/恢复，进度不持久化；`DomainOrganizer` 的访问频次/时间是 URL 哈希模拟数据，且归类目标文件夹硬编码为书签栏 `'1'`。
 4. **口径不一致**：重复检测用 3 档 URL 归一化，而导入/合并/下载合并的落盘去重使用原始 URL 精确相等；域名主域提取存在两套实现；`useBookmarks` 的 `stats/rawStats`、`bookmarks/rawBookmarks` 实际恒等，公开统计在 `Manager` 另算。
 5. **安全级别分层**：隐私密码为 32 位弱哈希（源码注明非加密安全），WebDAV 同步则是 AES-256-GCM + PBKDF2；本地导入导出为明文。

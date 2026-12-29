@@ -24,6 +24,7 @@ import {
   type ValidationSnapshot
 } from '../utils/validationCache';
 import { getTranslator } from '../i18n';
+import { getAudioSrc } from '../utils/audioAssets';
 
 // 验证配置
 export interface ValidatorConfig {
@@ -41,7 +42,7 @@ const DEFAULT_CONFIG: ValidatorConfig = {
   timeout: DEFAULT_TIMEOUT,
   useCache: true,
   audioEnabled: true,
-  audioFile: '1.wav'
+  audioFile: '1.mp3'
 };
 
 // 验证进度状态
@@ -173,12 +174,12 @@ function buildResult(
  * @param audioFile 音频文件名
  * @param audioEnabled 是否启用音频
  */
-function playCompletionSound(audioFile: string = '1.wav', audioEnabled: boolean = true): void {
+function playCompletionSound(audioFile: string = '1.mp3', audioEnabled: boolean = true): void {
   if (!audioEnabled) return;
 
   try {
     // 尝试播放用户选择的音频文件
-    const audio = new Audio(`/audios/${audioFile}`);
+    const audio = new Audio(getAudioSrc(audioFile));
     audio.volume = 0.5;
     audio.play().catch(() => {
       // 如果音频文件播放失败，使用 Web Audio API 播放默认音效
