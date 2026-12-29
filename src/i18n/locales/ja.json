@@ -202,7 +202,58 @@
     "seconds": "{count}秒",
     "minutes": "{count}分",
     "hours": "{count}時間",
-    "storageWriteFailed": "ストレージへの書き込みに失敗しました"
+    "storageWriteFailed": "ストレージへの書き込みに失敗しました",
+    "viewCache": "キャッシュを表示",
+    "cacheBadgeCount": "{count} 件をキャッシュ済み",
+    "cacheTooltipLine1": "検証結果はステータス別にキャッシュされます（ローカルのみ・書籤は送信しません）：",
+    "cacheTooltipLine2": "正常 {ok} · リダイレクト {redirect} · クライアントエラー {clientError}",
+    "cacheTooltipLine3": "サーバーエラー {server} · タイムアウト {timeout}",
+    "cacheTooltipSize": "約 {size} KB を使用",
+    "expiredToClean": "、{count} 件の期限切れエントリを整理可能",
+    "cacheTooltipHint": "「キャッシュを表示」で詳細の確認・削除ができます",
+    "storageUnavailable": "ローカルストレージが利用できないためメモリキャッシュにフォールバックしました",
+    "cacheSessionOnly": "このセッション中のみ保持",
+    "scanRange": "スキャン範囲",
+    "selectFolderHint": "フォルダを選択できます。既定ではすべての書籤をスキャンします",
+    "folderScanHint": "http(s) のみ検証し、ブラウザ内蔵プロトコルは有効とみなします",
+    "folderSelected": "選択したフォルダ",
+    "folderAll": "すべての書籤",
+    "paramTitle": "検証パラメータ",
+    "batchSizeLabel": "バッチサイズ",
+    "batchSizeDesc": "1 バッチあたりの並列検証数",
+    "delayLabel": "バッチ間隔",
+    "delayDesc": "バッチ間のランダム待機で対象サイトへの負荷を抑えます",
+    "timeoutLabel": "1 件あたりのタイムアウト",
+    "timeoutDesc": "1 リクエストの最大待機時間",
+    "sortByName": "名前順",
+    "sortByUrl": "URL 順",
+    "sortByStatus": "ステータス順",
+    "sortByResponseTime": "応答時間順",
+    "sortAsc": "昇順",
+    "sortDesc": "降順",
+    "bookmarkInfo": "書籤情報",
+    "statusColumn": "検証結果",
+    "batchDeleteTitle": "無効な書籤を一括削除",
+    "deleteTitle": "書籤を削除",
+    "deleteConfirmMulti": "選択した {count} 件の書籤をブラウザから削除しますか？この操作は取り消せません。",
+    "deleteConfirmSingle": "この書籤をブラウザから削除しますか？この操作は取り消せません。",
+    "deleteFailedKept": "削除に失敗したため書籤は保持されました",
+    "untitled": "無題の書籤",
+    "negativeCache": "ネガティブキャッシュ（失敗結果を一時保持）",
+    "cachedResult": "キャッシュ結果",
+    "cacheValidUntil": "、有効期間 {duration}（{date} まで）",
+    "tempResultLabel": "一時結果（キャッシュなし）",
+    "cacheLabel": "キャッシュ",
+    "batchValidating": "バッチ再検証中です",
+    "scanningDisabled": "スキャン中のため操作できません",
+    "hints": {
+      "title": "検証戦略",
+      "clickExpand": "クリックで展開／折りたたみ",
+      "requestStrategy": "リクエスト戦略",
+      "statusRules": "ステータスコード判定",
+      "safeProtocolsTitle": "安全な内蔵プロトコル",
+      "safeProtocolsDesc": "以下のブラウザ内蔵プロトコルはネットワーク検証なしで有効とみなされます："
+    }
   },
   "organize": {
     "title": "自動分類",
@@ -441,7 +492,9 @@
       "newFolderNote": "新しいフォルダは「その他のブックマーク」の下に作成され、ソースファイル内の {count} 個のフォルダが元の階層で自動再構築されます。",
       "folderInfo": "このフォルダには既に {existing} 件のブックマークがあります。統合時にここへフォルダ {folders} 個を新規作成します。",
       "nothingToMerge": "追加できるブックマークがありません：ファイル内の URL はすべてローカルに既存か、重複と判定されました。",
-      "selectAllHint": "何もチェックしない場合は新しいブックマーク {count} 件をすべて統合します。一部だけ統合する場合は上のリストでチェックしてください。"
+      "selectAllHint": "何もチェックしない場合は新しいブックマーク {count} 件をすべて統合します。一部だけ統合する場合は上のリストでチェックしてください。",
+      "startSelected": "選択した {count} 件を統合開始",
+      "startAll": "すべての {count} 件を統合開始"
     },
     "action": {
       "cancelMerge": "統合をキャンセル",
@@ -462,7 +515,14 @@
     "guide": {
       "formats": "Netscape HTML（Chrome / Edge / Quark / Firefox / Safari から書き出し）とこの拡張機能が書き出した JSON に対応。 ",
       "dedupe": "統合は完全な URL で正確に重複排除し、既存のブックマークを上書き・移動・削除しません。 ",
-      "unsafeSuffix": "などの安全でないリンクは自動的に無視されます。"
+      "unsafeSuffix": "などの安全でないリンクは自動的に無視されます。",
+      "title": "統合ガイド",
+      "step1Title": "絞り込みと選択",
+      "step1Text": "フォルダ・プロトコル・キーワードで絞り込み、統合する書籤を選択",
+      "step2Title": "対象を確認",
+      "step2Text": "移動先フォルダと重複項目を確認し、誤統合を防ぎます",
+      "step3Title": "統合を実行",
+      "step3Text": "開始を押すと書籤をブラウザへ書き込み、一覧を更新します"
     }
   },
   "analysis": {
@@ -646,7 +706,8 @@
     "batchDeleteFailed": "一括削除に失敗しました",
     "moveFailed": "移動に失敗しました",
     "createFolderFailed": "フォルダーの作成に失敗しました",
-    "renameFailed": "名前の変更に失敗しました"
+    "renameFailed": "名前の変更に失敗しました",
+    "settings": "設定"
   },
   "sync": {
     "title": "书签同期",

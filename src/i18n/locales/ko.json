@@ -202,7 +202,58 @@
     "seconds": "{count}초",
     "minutes": "{count}분",
     "hours": "{count}시간",
-    "storageWriteFailed": "저장소 쓰기 실패"
+    "storageWriteFailed": "저장소 쓰기 실패",
+    "viewCache": "캐시 보기",
+    "cacheBadgeCount": "{count}개 결과 캐시됨",
+    "cacheTooltipLine1": "검증 결과는 상태별로 캐시됩니다(로컬 전용, 북마크 업로드 없음):",
+    "cacheTooltipLine2": "정상 {ok} · 리다이렉트 {redirect} · 클라이언트 오류 {clientError}",
+    "cacheTooltipLine3": "서버 오류 {server} · 시간 초과 {timeout}",
+    "cacheTooltipSize": "약 {size} KB 사용",
+    "expiredToClean": ", 만료된 항목 {count}개 정리 가능",
+    "cacheTooltipHint": "\"캐시 보기\"를 클릭해 상세 확인 및 정리할 수 있습니다",
+    "storageUnavailable": "로컬 저장소를 사용할 수 없어 메모리 캐시로 전환되었습니다",
+    "cacheSessionOnly": "이 세션에서만 유지",
+    "scanRange": "검사 범위",
+    "selectFolderHint": "폴더를 선택할 수 있으며 기본값은 모든 북마크입니다",
+    "folderScanHint": "http(s) 링크만 검사하며 브라우저 내장 프로토콜은 유효로 처리합니다",
+    "folderSelected": "선택한 폴더",
+    "folderAll": "모든 북마크",
+    "paramTitle": "검증 매개변수",
+    "batchSizeLabel": "배치 크기",
+    "batchSizeDesc": "배치당 동시 검사 링크 수",
+    "delayLabel": "배치 간격",
+    "delayDesc": "대상 사이트 부하를 줄이기 위한 배치 간 랜덤 대기",
+    "timeoutLabel": "링크별 시간 초과",
+    "timeoutDesc": "단일 요청의 최대 대기 시간",
+    "sortByName": "이름순",
+    "sortByUrl": "URL순",
+    "sortByStatus": "상태순",
+    "sortByResponseTime": "응답 시간순",
+    "sortAsc": "오름차순",
+    "sortDesc": "내림차순",
+    "bookmarkInfo": "북마크 정보",
+    "statusColumn": "검증 상태",
+    "batchDeleteTitle": "유효하지 않은 북마크 일괄 삭제",
+    "deleteTitle": "북마크 삭제",
+    "deleteConfirmMulti": "선택한 {count}개의 북마크를 브라우저에서 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
+    "deleteConfirmSingle": "이 북마크를 브라우저에서 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
+    "deleteFailedKept": "삭제에 실패해 북마크가 유지되었습니다",
+    "untitled": "제목 없는 북마크",
+    "negativeCache": "음수 캐시(실패 결과 단기 보관)",
+    "cachedResult": "캐시된 결과",
+    "cacheValidUntil": "; 유효 기간 {duration}({date}까지)",
+    "tempResultLabel": "임시 결과(캐시되지 않음)",
+    "cacheLabel": "캐시됨",
+    "batchValidating": "배치 재검증 진행 중",
+    "scanningDisabled": "검사 진행 중이라 작업할 수 없습니다",
+    "hints": {
+      "title": "검증 전략",
+      "clickExpand": "클릭하여 펼치기 / 접기",
+      "requestStrategy": "요청 전략",
+      "statusRules": "상태 코드 판정",
+      "safeProtocolsTitle": "안전한 내장 프로토콜",
+      "safeProtocolsDesc": "다음 브라우저 내장 프로토콜은 네트워크 검사 없이 유효로 간주됩니다:"
+    }
   },
   "organize": {
     "title": "자동 분류",
@@ -441,7 +492,9 @@
       "newFolderNote": "새 폴더는 '기타 북마크' 아래에 만들어지며, 원본 파일의 {count}개 폴더가 원래 계층대로 자동 재구성됩니다.",
       "folderInfo": "이 폴더에는 이미 북마크 {existing}개가 있습니다. 병합 시 여기에 폴더 {folders}개를 새로 만듭니다.",
       "nothingToMerge": "추가할 북마크가 없습니다: 파일의 URL이 모두 로컬에 이미 있거나 중복으로 판별되었습니다.",
-      "selectAllHint": "아무것도 체크하지 않으면 새 북마크 {count}개를 모두 병합합니다. 일부만 병합하려면 위 목록에서 체크하세요."
+      "selectAllHint": "아무것도 체크하지 않으면 새 북마크 {count}개를 모두 병합합니다. 일부만 병합하려면 위 목록에서 체크하세요.",
+      "startSelected": "선택한 {count}개 병합 시작",
+      "startAll": "전체 {count}개 병합 시작"
     },
     "action": {
       "cancelMerge": "병합 취소",
@@ -462,7 +515,14 @@
     "guide": {
       "formats": "Netscape HTML(Chrome / Edge / Quark / Firefox / Safari에서 내보내기)과 이 확장 프로그램이 내보낸 JSON을 지원합니다. ",
       "dedupe": "병합은 전체 URL 기준으로 정확히 중복을 제거하며 기존 북마크를 덮어쓰거나 이동·삭제하지 않습니다. ",
-      "unsafeSuffix": " 등 안전하지 않은 링크는 자동으로 무시됩니다."
+      "unsafeSuffix": " 등 안전하지 않은 링크는 자동으로 무시됩니다.",
+      "title": "병합 안내",
+      "step1Title": "필터 및 선택",
+      "step1Text": "폴더, 프로토콜, 키워드로 필터링하고 병합할 북마크를 선택",
+      "step2Title": "대상 확인",
+      "step2Text": "대상 폴더와 중복 항목을 확인해 잘못된 병합을 방지",
+      "step3Title": "병합 실행",
+      "step3Text": "시작을 클릭하면 북마크를 브라우저에 기록하고 목록을 새로고침합니다"
     }
   },
   "analysis": {
@@ -646,7 +706,8 @@
     "batchDeleteFailed": "일괄 삭제 실패",
     "moveFailed": "이동 실패",
     "createFolderFailed": "폴더 생성 실패",
-    "renameFailed": "이름 변경 실패"
+    "renameFailed": "이름 변경 실패",
+    "settings": "설정"
   },
   "sync": {
     "title": "북마크 동기화",

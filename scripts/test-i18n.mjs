@@ -57,4 +57,27 @@ test('setGlobalLanguage 切换全局翻译器', () => {
   assert.equal(i18n.getTranslator()('validator.status.ok'), '正常');
 });
 
+test('源码中全部 t() 点分键在基准语言包中存在', () => {
+  const srcDir = resolve(here, '../src');
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = resolve(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.tsx?$/.test(entry.name)) files.push(full);
+    }
+  };
+  walk(srcDir);
+  const known = new Set(keysByLang.zh);
+  const pattern = /(?:\bt|getTranslator\(\)\(\s*)\(\s*['"]([a-zA-Z0-9_.-]+)['"]/g;
+  const missing = new Set();
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8');
+    for (const match of text.matchAll(pattern)) {
+      if (match[1].includes('.') && !known.has(match[1])) missing.add(`${match[1]} (${file.slice(srcDir.length + 1)})`);
+    }
+  }
+  assert.deepEqual([...missing], [], `缺失的翻译键：\n${[...missing].join('\n')}`);
+});
+
 summary('i18n');

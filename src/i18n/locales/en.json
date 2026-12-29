@@ -202,7 +202,58 @@
     "seconds": "{count}s",
     "minutes": "{count}min",
     "hours": "{count}h",
-    "storageWriteFailed": "Storage write failed"
+    "storageWriteFailed": "Storage write failed",
+    "viewCache": "View cache",
+    "cacheBadgeCount": "{count} cached results",
+    "cacheTooltipLine1": "Results are cached by status (local only, bookmarks are never uploaded):",
+    "cacheTooltipLine2": "OK {ok} · Redirect {redirect} · Client error {clientError}",
+    "cacheTooltipLine3": "Server error {server} · Timeout {timeout}",
+    "cacheTooltipSize": "About {size} KB used",
+    "expiredToClean": ", {count} expired entries to clean",
+    "cacheTooltipHint": "Click \"View cache\" to inspect or clear entries",
+    "storageUnavailable": "Local storage unavailable; using in-memory cache",
+    "cacheSessionOnly": "Kept for this session only",
+    "scanRange": "Scan scope",
+    "selectFolderHint": "Pick a folder, or scan all bookmarks by default",
+    "folderScanHint": "Only http(s) links are checked; browser-internal protocols are treated as valid",
+    "folderSelected": "Selected folder",
+    "folderAll": "All bookmarks",
+    "paramTitle": "Validation parameters",
+    "batchSizeLabel": "Batch size",
+    "batchSizeDesc": "Links checked concurrently per batch",
+    "delayLabel": "Batch delay",
+    "delayDesc": "Random pause between batches to reduce load on target sites",
+    "timeoutLabel": "Per-link timeout",
+    "timeoutDesc": "Maximum wait for a single request",
+    "sortByName": "Sort by name",
+    "sortByUrl": "Sort by URL",
+    "sortByStatus": "Sort by status",
+    "sortByResponseTime": "Sort by response time",
+    "sortAsc": "Ascending",
+    "sortDesc": "Descending",
+    "bookmarkInfo": "Bookmark",
+    "statusColumn": "Status",
+    "batchDeleteTitle": "Delete invalid bookmarks",
+    "deleteTitle": "Delete bookmark",
+    "deleteConfirmMulti": "Delete the {count} selected bookmarks from your browser? This cannot be undone.",
+    "deleteConfirmSingle": "Delete this bookmark from your browser? This cannot be undone.",
+    "deleteFailedKept": "Deletion failed; the bookmark was kept",
+    "untitled": "Untitled bookmark",
+    "negativeCache": "Negative cache (failure retained briefly)",
+    "cachedResult": "Cached result",
+    "cacheValidUntil": "; valid for {duration} (until {date})",
+    "tempResultLabel": "Temporary result (not cached)",
+    "cacheLabel": "Cached",
+    "batchValidating": "Batch revalidation in progress",
+    "scanningDisabled": "Scan in progress; action unavailable",
+    "hints": {
+      "title": "Validation strategy",
+      "clickExpand": "Click to expand / collapse",
+      "requestStrategy": "Request strategy",
+      "statusRules": "Status code rules",
+      "safeProtocolsTitle": "Safe built-in protocols",
+      "safeProtocolsDesc": "These browser-internal protocols are considered valid without network checks:"
+    }
   },
   "organize": {
     "title": "Auto Organize",
@@ -441,7 +492,9 @@
       "newFolderNote": "The new folder is created under \"Other bookmarks\"; the {count} folders in the source file are rebuilt at their original levels.",
       "folderInfo": "{existing} bookmarks already in this folder; {folders} new folders will be created here when merging.",
       "nothingToMerge": "No new bookmarks: all URLs in the file already exist locally or were identified as duplicates.",
-      "selectAllHint": "With nothing ticked, all {count} new bookmarks will be merged; tick items in the list above to merge only part."
+      "selectAllHint": "With nothing ticked, all {count} new bookmarks will be merged; tick items in the list above to merge only part.",
+      "startSelected": "Merge {count} selected bookmarks",
+      "startAll": "Merge all {count} bookmarks"
     },
     "action": {
       "cancelMerge": "Cancel merge",
@@ -462,7 +515,14 @@
     "guide": {
       "formats": "Supports Netscape HTML (exported by Chrome / Edge / Quark / Firefox / Safari) and JSON exported by this extension; ",
       "dedupe": "merging deduplicates by exact full URL and never overwrites, moves or deletes existing bookmarks; ",
-      "unsafeSuffix": "and other unsafe links are ignored automatically."
+      "unsafeSuffix": "and other unsafe links are ignored automatically.",
+      "title": "Merge guide",
+      "step1Title": "Filter & select",
+      "step1Text": "Filter by folder, protocol or keyword, then select bookmarks",
+      "step2Title": "Review target",
+      "step2Text": "Confirm the destination folder and duplicates before merging",
+      "step3Title": "Run merge",
+      "step3Text": "Click start to write bookmarks into the browser and refresh the list"
     }
   },
   "analysis": {
@@ -646,7 +706,8 @@
     "batchDeleteFailed": "Batch delete failed",
     "moveFailed": "Move failed",
     "createFolderFailed": "Failed to create folder",
-    "renameFailed": "Rename failed"
+    "renameFailed": "Rename failed",
+    "settings": "Settings"
   },
   "sync": {
     "title": "Bookmark Sync",

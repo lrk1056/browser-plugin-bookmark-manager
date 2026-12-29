@@ -202,7 +202,58 @@
     "seconds": "{count}秒",
     "minutes": "{count}分钟",
     "hours": "{count}小时",
-    "storageWriteFailed": "存储写入失败"
+    "storageWriteFailed": "存储写入失败",
+    "viewCache": "查看缓存",
+    "cacheBadgeCount": "已缓存 {count} 条结果",
+    "cacheTooltipLine1": "验证结果按结论分级缓存（仅本地保存，不上传书签）：",
+    "cacheTooltipLine2": "正常 {ok} · 重定向 {redirect} · 客户端错误 {clientError}",
+    "cacheTooltipLine3": "服务端错误 {server} · 超时 {timeout}",
+    "cacheTooltipSize": "占用约 {size} KB",
+    "expiredToClean": "，{count} 条已过期可清理",
+    "cacheTooltipHint": "点击「查看缓存」可查看明细并清理",
+    "storageUnavailable": "本地存储不可用，已降级为内存缓存",
+    "cacheSessionOnly": "仅保留在本次会话",
+    "scanRange": "扫描范围",
+    "selectFolderHint": "可选择单个文件夹，默认扫描全部书签",
+    "folderScanHint": "仅检测 http(s) 链接，浏览器内置协议自动视为有效",
+    "folderSelected": "已选择指定文件夹",
+    "folderAll": "全部书签",
+    "paramTitle": "检测参数",
+    "batchSizeLabel": "每批数量",
+    "batchSizeDesc": "每批并发检测的链接数",
+    "delayLabel": "批间延迟",
+    "delayDesc": "两批之间的随机等待，降低对目标站点压力",
+    "timeoutLabel": "单条超时",
+    "timeoutDesc": "单个请求等待响应的最长时间",
+    "sortByName": "按名称",
+    "sortByUrl": "按 URL",
+    "sortByStatus": "按状态",
+    "sortByResponseTime": "按响应时间",
+    "sortAsc": "升序",
+    "sortDesc": "降序",
+    "bookmarkInfo": "书签信息",
+    "statusColumn": "检测状态",
+    "batchDeleteTitle": "批量删除失效书签",
+    "deleteTitle": "删除书签",
+    "deleteConfirmMulti": "确定从浏览器中删除选中的 {count} 个书签？此操作不可撤销。",
+    "deleteConfirmSingle": "确定从浏览器中删除这个书签？此操作不可撤销。",
+    "deleteFailedKept": "删除失败，书签已保留",
+    "untitled": "无标题书签",
+    "negativeCache": "负缓存（失败结论短时保留）",
+    "cachedResult": "命中缓存结果",
+    "cacheValidUntil": "，有效期 {duration}（至 {date}）",
+    "tempResultLabel": "临时结果（未入缓存）",
+    "cacheLabel": "缓存结果",
+    "batchValidating": "正在批量复检，请稍候",
+    "scanningDisabled": "扫描进行中，暂不可操作",
+    "hints": {
+      "title": "检测策略说明",
+      "clickExpand": "点击展开 / 收起",
+      "requestStrategy": "请求策略",
+      "statusRules": "状态码判定",
+      "safeProtocolsTitle": "内置安全协议",
+      "safeProtocolsDesc": "以下浏览器内置协议无需联网检测，直接视为有效："
+    }
   },
   "organize": {
     "title": "自动归类",
@@ -441,7 +492,9 @@
       "newFolderNote": "新文件夹创建在「其他书签」下，源文件中的 {count} 个文件夹会按原层级自动重建。",
       "folderInfo": "该文件夹下已有 {existing} 个书签；合并时会在此新建 {folders} 个文件夹。",
       "nothingToMerge": "没有可新增的书签：文件中的地址本地已全部存在，或被识别为重复。",
-      "selectAllHint": "未勾选时将合并全部 {count} 个新书签；如需只合并部分，请在上方列表中勾选。"
+      "selectAllHint": "未勾选时将合并全部 {count} 个新书签；如需只合并部分，请在上方列表中勾选。",
+      "startSelected": "开始合并选中的 {count} 条",
+      "startAll": "开始合并全部 {count} 条"
     },
     "action": {
       "cancelMerge": "取消合并",
@@ -462,7 +515,14 @@
     "guide": {
       "formats": "支持 Netscape HTML（Chrome / Edge / 夸克 / Firefox / Safari 导出）与本扩展导出的 JSON；",
       "dedupe": "合并按完整 URL 精确判重，不会覆盖、移动或删除已有书签；",
-      "unsafeSuffix": " 等不安全链接会被自动忽略。"
+      "unsafeSuffix": " 等不安全链接会被自动忽略。",
+      "title": "合并指引",
+      "step1Title": "筛选与选择",
+      "step1Text": "按文件夹、协议或关键词筛选，勾选需要合并的书签",
+      "step2Title": "检查目标",
+      "step2Text": "确认目标文件夹与重复项，避免误合并",
+      "step3Title": "执行合并",
+      "step3Text": "点击开始后逐条写入浏览器书签并刷新列表"
     }
   },
   "analysis": {
@@ -646,7 +706,8 @@
     "batchDeleteFailed": "批量删除失败",
     "moveFailed": "移动失败",
     "createFolderFailed": "创建文件夹失败",
-    "renameFailed": "重命名失败"
+    "renameFailed": "重命名失败",
+    "settings": "设置"
   },
   "sync": {
     "title": "书签同步",
