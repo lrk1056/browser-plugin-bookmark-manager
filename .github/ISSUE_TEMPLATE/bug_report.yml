@@ -1,0 +1,59 @@
+name: 问题反馈
+description: 报告扩展使用中的异常或错误
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认已阅读 [PRIVACY.md](../../PRIVACY.md)，**不要粘贴包含真实书签 URL、账号密码或 WebDAV 凭据的截图/日志**。
+  - type: input
+    id: version
+    attributes:
+      label: 扩展版本
+      description: 可在扩展管理页或 manifest.json 中查看
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 浏览器
+      options:
+        - Chrome
+        - Edge
+        - Brave
+        - 其他 Chromium 内核浏览器
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统与版本
+      placeholder: "macOS 15.1 / Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请按顺序列出操作步骤，必要时补充脱敏后的截图
+      placeholder: |
+        1. 打开扩展并进入「...」
+        2. 点击「...」
+        3. 出现「...」
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为与日志
+      description: 如有控制台报错，请粘贴脱敏后的文本（不要上传原始数据）
+    validations:
+      required: true

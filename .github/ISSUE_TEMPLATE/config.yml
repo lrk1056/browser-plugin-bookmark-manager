@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用与隐私说明
+    url: https://github.com/lrk1056/browser-plugin-bookmark-manager/blob/main/PRIVACY.md
+    about: 请先查看权限用途、本地存储与网络访问说明
+  - name: 贡献指南
+    url: https://github.com/lrk1056/browser-plugin-bookmark-manager/blob/main/CONTRIBUTING.md
+    about: 开发环境、提交前检查与 PR 流程
+  - name: Gitee 镜像
+    url: https://gitee.com/liurenkui/browser-plugin-bookmark-manager
+    about: 国内访问不便时可使用 Gitee 镜像（Issue / PR 以 GitHub 主仓库为准）
